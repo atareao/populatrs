@@ -3,7 +3,7 @@
 - **Issue:** #93 (🔧 chore: guardarraíles SDD — require-proposal.sh y validate-workflow.sh)
 - **Rama:** `feature/openspec-guardrails` (desde `development`) → PR a `development`
 - **Change OpenSpec:** `openspec/changes/openspec-guardrails/`
-- **Estado:** En curso
+- **Estado:** Cerrado (PR #94 fusionado en `development`)
 
 ## Objetivo
 
@@ -41,9 +41,9 @@ Crear los dos scripts que `AGENTS.md` (sección I) exige como pre-flight obligat
 - [x] 3. GREEN: `require-proposal.sh` + `validate-workflow.sh`; suite en verde; `shellcheck` limpio.
 - [x] 4.1 `docs/sdd-guardrails.md`.
 - [x] 4.2 Alinear `docs/workflow-sdd-tdd.md` y `AGENTS.md`.
-- [ ] 5.1 REFACTOR + rerun.
-- [ ] 5.2 Archivar change (`openspec archive openspec-guardrails --yes`) + cleanup.
-- [ ] 5.3 PR a `development`; tick y archivar este plan.
+- [x] 5.1 REFACTOR + rerun.
+- [x] 5.2 Archivar change (`openspec archive openspec-guardrails --yes`) + cleanup.
+- [x] 5.3 PR #94 a `development` fusionado; plan archivado.
 
 ## Criterios de aceptación
 
