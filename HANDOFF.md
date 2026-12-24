@@ -2,50 +2,56 @@
 
 ## Estado (2026-12-24)
 
-**Sesión cerrada: issue #86 RESUELTO y verificado en producción.**
+**Issue #93 IMPLEMENTADO — PR #94 abierto a `development` (pendiente de merge).**
 
-### Issue #86 — `release-prepare.yml` sin PAT — HECHO
-- Causa: `secrets.GH_PAT` inválido → `HTTP 401: Bad credentials` en *Trigger Release workflow*;
-  *Sync development with main* quedaba `skipped`.
-- Fix: `${{ github.token }}` en ambos pasos + `actions: write` en el bloque `permissions:`
-  (mantiene `contents: write`).
-- PR #91 (hotfix → main) fusionado. **GREEN**: run `51639346683` en `main` con TODOS los pasos en
-  `success`; tag `v0.4.27`; workflow `Release` despachado (run `51639533859`, success);
-  `development` sincronizada.
-- Secret `GH_PAT` eliminado del repositorio.
-- Change `release-gh-token-trigger` archivado en
-  `openspec/changes/archive/2026-12-24-release-gh-token-trigger/`; el delta está fusionado en
-  `openspec/specs/ci/release-automation/spec.md`.
-- Escrito `docs/release-automation.md` y `plans/PLAN-003-ARCHIVED.md`.
+### Issue #93 — guardarraíles SDD — HECHO (pendiente de merge)
+- `openspec/require-proposal.sh`: pre-flight SDD. Bloquea (exit != 0) leer/escribir
+  `backend/src/**/*.rs` y `frontend/src/**/*.{ts,tsx}` sin change activo con `.approved`.
+  Sourceable y ejecutable.
+- `openspec/validate-workflow.sh`: `actionlint` (shellcheck desactivado por defecto;
+  `--shellcheck` lo activa) + assert sin `secrets.GH_PAT` + assert `release-prepare.yml`
+  con `contents: write` y `actions: write`.
+- Tests bash sin dependencias en `openspec/tests/` (17/17 verde); `shellcheck` limpio.
+- Change `openspec-guardrails` (SDD) aprobado y **archivado**
+  (`openspec/changes/archive/2026-12-24-openspec-guardrails/`); deltas fusionados en
+  `openspec/specs/tooling/sdd-guardrails/` y `openspec/specs/ci/workflow-validation/`.
+- `docs/sdd-guardrails.md` + alineación de `AGENTS.md` y `docs/workflow-sdd-tdd.md`
+  (change activo sin `.approved` ahora **falla**, no avisa).
+- `plans/PLAN-004.md` creado.
+
+### ⏭️ Próximos pasos inmediatos
+1. Revisar y **mergear el PR #94** (`feature/openspec-guardrails` → `development`).
+2. Tras el merge: marcar tareas de `plans/PLAN-004.md` y renombrarlo a
+   `plans/PLAN-004-ARCHIVED.md`.
 
 ### ⚠️ Estado del repo (cosas que NO se deben perder)
-- Hay **dos `git stash` PENDIENTES** (no borrar):
-  - `stash@{0}: handoff-pre-closure-86` (contenido previo de este HANDOFF, ya volcado aquí).
-  - `stash@{1}: wip: backend/Cargo.lock 0.4.23->0.4.25 (ajeno, versión en lock desincronizada)`.
-- Efecto colateral aceptado y documentado: el commit de sincronización empujado con `github.token`
-  **no** dispara `ci.yml` en `development`.
+- Siguen **dos `git stash` PENDIENTES** (no borrar):
+  - `stash@{0}: handoff-pre-closure-86`.
+  - `stash@{1}: wip: backend/Cargo.lock 0.4.23->0.4.25 (ajeno, lock desincronizado)`.
 
 ## Tareas pendientes (próximas sesiones)
 1. **Follow-ups de lint del frontend** (del PR #81; requieren su propio change proposal):
-   - Eliminar el estado write-only `retryPolicy`/`publishSettings` de `Settings.tsx` y sus 4 setters.
-   - `OAuthCallback.tsx`: inicializador perezoso en `useState` para retirar su `eslint-disable`.
-   - Mover `CRON_PRESETS` (`Settings.tsx:42`) a un módulo de constantes y subir
+   - Estado write-only `retryPolicy`/`publishSettings` en `Settings.tsx` + sus 4 setters.
+   - `OAuthCallback.tsx`: inicializador perezoso en `useState` (retirar `eslint-disable`).
+   - Mover `CRON_PRESETS` (`Settings.tsx:42`) a un módulo de constantes; subir
      `react-refresh/only-export-components` a `error` en `frontend/eslint.config.js`.
-2. **Inconsistencia:** `AGENTS.md` exige `source openspec/require-proposal.sh` y
-   `openspec/validate-workflow.sh` como pre-flight, pero ninguno existe. Decidir: crearlos o
-   quitar la exigencia.
-3. **Hygiene:** conviven `plans/PLAN-001.md` y `plans/PLAN-001-ARCHIVED.md` (duplicado obsoleto).
-4. **Nuevo:** `backend/Cargo.lock` desincronizado respecto a `backend/Cargo.toml`.
+2. **Hygiene:** conviven `plans/PLAN-001.md` y `plans/PLAN-001-ARCHIVED.md` (duplicado obsoleto).
+3. **`backend/Cargo.lock` desincronizado** respecto a `backend/Cargo.toml`.
+4. **Follow-up de #93:** nits shellcheck pre-existentes en `.github/workflows/release.yml`
+   (SC2086, `$GITHUB_ENV` sin comillas); al arreglarlos se puede activar `--shellcheck`.
 
 ## Comandos útiles
 
 ```bash
-# Ver el último run de release-prepare y el estado de cada paso
-ID=$(gh run list --workflow=release-prepare.yml --limit 1 --json databaseId --jq '.[0].databaseId')
-gh run view "$ID" --json jobs --jq '.jobs[].steps[] | "\(.conclusion) \(.name)"'
+# Suite de guardarraíles (RED/GREEN local):
+openspec/tests/run.sh
 
-gh run list --workflow=release-prepare.yml --limit 5
-gh secret list
-rg -n 'GH_PAT' .github/workflows/     # debe quedar vacío
-actionlint .github/workflows/release-prepare.yml
+# Pre-flight SDD (bloquea si no hay change activo aprobado):
+source openspec/require-proposal.sh
+
+# Pre-flight de workflows:
+./openspec/validate-workflow.sh
+
+# Revisar el PR #94:
+gh pr view 94 --web
 ```
