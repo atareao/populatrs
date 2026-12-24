@@ -2,7 +2,7 @@
 
 ## Estado (2026-12-24)
 
-**Issue #93 IMPLEMENTADO — PR #94 abierto a `development` (pendiente de merge).**
+**Issue #93 RESUELTO — PR #94 FUSIONADO en `development` (`22021b9`).**
 
 ### Issue #93 — guardarraíles SDD — HECHO (pendiente de merge)
 - `openspec/require-proposal.sh`: pre-flight SDD. Bloquea (exit != 0) leer/escribir
@@ -19,10 +19,12 @@
   (change activo sin `.approved` ahora **falla**, no avisa).
 - `plans/PLAN-004.md` creado.
 
-### ⏭️ Próximos pasos inmediatos
-1. Revisar y **mergear el PR #94** (`feature/openspec-guardrails` → `development`).
-2. Tras el merge: marcar tareas de `plans/PLAN-004.md` y renombrarlo a
-   `plans/PLAN-004-ARCHIVED.md`.
+### Nota de cierre
+- CI del PR #94 en verde (`test`, `frontend`). Fusionado con merge commit.
+- Issue **#93 sigue OPEN**: el `Closes #93` solo se resuelve al promover
+  `development` → `main` en el próximo release (rama por defecto = `main`).
+- `plans/PLAN-004-ARCHIVED.md`. Ramas `feature/openspec-guardrails` y
+  `chore/close-93-plan` pueden borrarse tras el merge.
 
 ### ⚠️ Estado del repo (cosas que NO se deben perder)
 - Siguen **dos `git stash` PENDIENTES** (no borrar):
