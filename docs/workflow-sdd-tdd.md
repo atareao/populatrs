@@ -15,7 +15,7 @@
 
 > **📁 SPEC FILE NAMING**: Los archivos spec delta dentro de `openspec/changes/<feature>/specs/<capability>/` DEBEN llamarse `spec.md`. El nombre `layout.md`, `auth.md`, etc. NO es válido — el validador de `openspec archive` los ignora. La estructura correcta es: `specs/ui/layout/spec.md` (no `specs/ui/layout.md`).
 
-> **✅ APPROVED MARKER**: Tras la aprobación explícita del usuario, el agente DEBE crear un archivo `.approved` vacío en el directorio del change proposal (`touch openspec/changes/<feature>/.approved`). Esto evita que `require-proposal.sh` siga mostrando el warning "sin aprobación explícita" en ejecuciones posteriores.
+> **✅ APPROVED MARKER**: Tras la aprobación explícita del usuario, el agente DEBE crear un archivo `.approved` vacío en el directorio del change proposal (`touch openspec/changes/<feature>/.approved`). Esto evita que `require-proposal.sh` siga bloqueando la ejecución con el error «active change proposal(s) present but none approved» en ejecuciones posteriores.
 
 > **🧹 POST-ARCHIVE CLEANUP**: Después de ejecutar `openspec archive <feature> --yes`, el agente DEBE verificar que el directorio `openspec/changes/<feature>/` fue eliminado. Si el archive no lo limpia automáticamente, el agente DEBE eliminarlo manualmente (`rm -rf openspec/changes/<feature>/`). De lo contrario, `require-proposal.sh` lo detectará como proposal activo fantasma.
 
