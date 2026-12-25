@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { CRON_PRESETS } from "../pages/Settings"
+import { CRON_PRESETS } from "../utils/constants"
 
 describe("Settings CRON_PRESETS", () => {
   it("contains the Daily at 6:05, 10:05, 18:05 preset", () => {

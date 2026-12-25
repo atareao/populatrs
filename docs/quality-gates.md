@@ -37,7 +37,7 @@ usaba antes. El lint se corrigió reescribiendo la expresión con `matches!`, si
 - Configuración: `frontend/eslint.config.js`, flat config ESM.
 - Presets: `@eslint/js` recommended + `typescript-eslint` recommended (sin parser type-aware)
   + `eslint-plugin-react-hooks` (`recommended-latest`) + `eslint-plugin-react-refresh`
-  (`only-export-components` en `warn`).
+  (`only-export-components` en `error`).
 - Globals: browser + ES2022. Ignorados: `dist`, `node_modules`, `coverage` y los ficheros de
   configuración.
 - devDependencies: `eslint` 10.14.0, `@eslint/js` 10.0.1, `typescript-eslint` 8.72.2,
@@ -45,14 +45,14 @@ usaba antes. El lint se corrigió reescribiendo la expresión con `matches!`, si
 - Toolchain fijada con `"packageManager": "pnpm@12.15.0"` en `frontend/package.json`; el
   lockfile es `pnpm-lock.yaml` (`lockfileVersion: '9.0'`) y CI lo instala con
   `--frozen-lockfile`.
-- Estado actual: 0 errores y 1 warning conocido (`CRON_PRESETS` exportado junto al componente
-  en `Settings.tsx:42`).
+- Estado actual: 0 errores y 0 warnings (`CRON_PRESETS` se movió a `frontend/src/utils/constants.ts`
+  y `only-export-components` se elevó a `error`, issue #100).
 
 ### Excepciones documentadas
 
-Hay 5 `// eslint-disable-next-line react-hooks/set-state-in-effect` puntuales (regla nueva de
-react-hooks v7) en `useAuth.ts`, `FeedList.tsx`, `LogsPage.tsx`, `PublisherList.tsx` y
-`OAuthCallback.tsx`: son loaders fetch-on-mount que fijan el flag de carga de forma síncrona.
+Hay 4 `// eslint-disable-next-line react-hooks/set-state-in-effect` puntuales (regla nueva de
+react-hooks v7) en `useAuth.ts`, `FeedList.tsx`, `LogsPage.tsx` y `PublisherList.tsx`: son
+loaders fetch-on-mount que fijan el flag de carga de forma síncrona.
 Cada disable lleva su motivo en la misma línea. Resolverlos de verdad exige migrar a una
 librería de data-fetching, fuera del alcance de este cambio. No se permite ningún disable
 global.
@@ -78,6 +78,6 @@ jobs en paralelo:
 - ESLint se adopta sin lint type-aware por coste inicial; si se adopta
   `recommendedTypeChecked`, habrá que añadir `parserOptions.project` y `globals.vitest` para
   los tests.
-- Follow-ups: eliminar el estado write-only `retryPolicy`/`publishSettings` de `Settings.tsx`;
-  usar inicializador perezoso en `OAuthCallback.tsx` para retirar su disable; mover
-  `CRON_PRESETS` a un módulo de constantes.
+- Follow-ups resueltos (issue #100): estado write-only `retryPolicy`/`publishSettings` eliminado
+  de `Settings.tsx`; `OAuthCallback.tsx` usa inicializador perezoso y ya no necesita disable;
+  `CRON_PRESETS` movido a `frontend/src/utils/constants.ts`.
