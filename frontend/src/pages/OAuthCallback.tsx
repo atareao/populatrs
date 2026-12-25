@@ -7,20 +7,21 @@ const { Text } = Typography;
 
 export default function OAuthCallback() {
   const [searchParams] = useSearchParams();
-  const [status, setStatus] = useState<"processing" | "success" | "error">("processing");
-  const [message, setMessage] = useState("");
-
   const code = searchParams.get("code");
   const state = searchParams.get("state");
   const publisherId = searchParams.get("publisher_id");
 
+  const [status, setStatus] = useState<"processing" | "success" | "error">(() =>
+    code && state && publisherId ? "processing" : "error",
+  );
+  const [message, setMessage] = useState(() =>
+    code && state && publisherId
+      ? ""
+      : "Missing OAuth parameters (code, state, or publisher_id)",
+  );
+
   useEffect(() => {
-    if (!code || !state || !publisherId) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- missing-params branch must surface an error state on mount by design
-      setStatus("error");
-      setMessage("Missing OAuth parameters (code, state, or publisher_id)");
-      return;
-    }
+    if (!code || !state || !publisherId) return;
 
     oauthCallback(publisherId, code, state)
       .then((result) => {

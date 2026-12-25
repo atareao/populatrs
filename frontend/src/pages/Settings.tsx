@@ -36,21 +36,9 @@ import {
   type RetryPolicy,
   type PublishSettings,
 } from "../api/http"
+import { CRON_PRESETS } from "../utils/constants"
 
 const { Title } = Typography
-
-export const CRON_PRESETS = [
-  { label: "Every 5 minutes", value: "*/5 * * * *" },
-  { label: "Every 15 minutes", value: "*/15 * * * *" },
-  { label: "Every 30 minutes", value: "*/30 * * * *" },
-  { label: "Every hour", value: "0 * * * *" },
-  { label: "Every 6 hours", value: "0 */6 * * *" },
-  { label: "Daily at 06:00", value: "0 6 * * *" },
-  { label: "Daily at 06:00, 10:00, 12:00", value: "0 6,10,12 * * *" },
-  { label: "Daily at 6:05, 10:05, 18:05", value: "5 6,10,18 * * *" },
-  { label: "Daily at 10:05, 18:05", value: "5 10,18 * * *" },
-  { label: "Daily at 22:00", value: "0 22 * * *" },
-]
 
 export default function Settings() {
   const [loading, setLoading] = useState(true)
@@ -62,10 +50,8 @@ export default function Settings() {
   const [nextRunAt, setNextRunAt] = useState<string | null>(null)
   const [ytForm] = Form.useForm()
   const [schedForm] = Form.useForm()
-  const [, setRetryPolicy] = useState<RetryPolicy | null>(null)
   const [retrySaving, setRetrySaving] = useState(false)
   const [retryForm] = Form.useForm()
-  const [, setPublishSettings] = useState<PublishSettings | null>(null)
   const [publishSaving, setPublishSaving] = useState(false)
   const [publishForm] = Form.useForm()
 
@@ -80,11 +66,9 @@ export default function Settings() {
       }),
       fetchRetryPolicy().then((d) => {
         retryForm.setFieldsValue(d)
-        setRetryPolicy(d)
       }),
       fetchPublishSettings().then((d) => {
         publishForm.setFieldsValue(d)
-        setPublishSettings(d)
       }),
     ])
       .catch(() => message.error("Failed to load config"))
@@ -122,7 +106,6 @@ export default function Settings() {
     setRetrySaving(true)
     try {
       await updateRetryPolicy(values)
-      setRetryPolicy(values)
       message.success("Retry policy saved")
     } catch {
       message.error("Failed to save retry policy")
@@ -135,7 +118,6 @@ export default function Settings() {
     setPublishSaving(true)
     try {
       await updatePublishSettings(values)
-      setPublishSettings(values)
       message.success("Publish settings saved")
     } catch {
       message.error("Failed to save publish settings")
