@@ -48,11 +48,10 @@ inconsistency where `AGENTS.md` mandated two scripts that did not exist (issue #
 Runs three checks, exiting non-zero on the first failure:
 
 1. **actionlint** over every `*.yml`/`*.yaml` in the workflows directory (default
-   `.github/workflows`). `actionlint` only accepts files, so the directory is expanded first.
-   The actionlint/shellcheck integration is **disabled by default** (`-shellcheck=`) because
-   it flags pre-existing, info-level nits in embedded `run:` scripts that are unrelated to
-   workflow correctness; pass `--shellcheck` to enable it. Missing `actionlint` is a warning
-   unless `--require-actionlint` is given (use it in CI).
+   `.github/workflows`), with the **shellcheck integration enabled by default**. `actionlint`
+   only accepts files, so the directory is expanded first. Pass `--no-shellcheck` to disable
+   the integration for the rare case where a finding is intentionally accepted. Missing
+   `actionlint` is a warning unless `--require-actionlint` is given (use it in CI).
 2. **No `secrets.GH_PAT`** (or any PAT secret) reference in any workflow file.
 3. **`release-prepare.yml` permissions:** must declare both `contents: write` and
    `actions: write`.
@@ -70,9 +69,9 @@ source openspec/require-proposal.sh
 
 # Workflow pre-flight (default .github/workflows):
 ./openspec/validate-workflow.sh
-# ...enabling the shellcheck integration, or requiring actionlint in CI:
-./openspec/validate-workflow.sh --shellcheck
+# ...requiring actionlint in CI, or disabling the shellcheck integration:
 ./openspec/validate-workflow.sh --require-actionlint
+./openspec/validate-workflow.sh --no-shellcheck
 
 # Tests (no dependencies beyond bash + actionlint for the lint case):
 openspec/tests/run.sh
@@ -85,10 +84,9 @@ openspec/tests/run.sh
 - **An active-but-unapproved change fails** (not a warning), matching the issue; this is
   stricter than the older wording in `docs/workflow-sdd-tdd.md`, which is now aligned.
 - **Bash** (not POSIX sh); **plain-bash tests** because `bats` is not installed.
-- **shellcheck integration opt-in** in the workflow validator (see above).
+- **shellcheck integration enabled by default** in the workflow validator, after fixing the
+  pre-existing `release.yml` nits (follow-up of #93 -> issue #96).
 
 ## Follow-ups
 
-- Fix the pre-existing shellcheck nits in `.github/workflows/release.yml` (SC2086, unquoted
-  `$GITHUB_ENV`) so `--shellcheck` can be enabled without noise.
 - Decide whether to extend the guard to extra source extensions (e.g. `frontend/src/**/*.js`).
