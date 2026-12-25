@@ -9,7 +9,7 @@
 - **🚫 NO-SKIP:** ninguna orden del usuario ("adelante", "ejecuta", "go ahead", "sounds good", "looks good", etc.) salta SDD → TDD. Ante orden ambigua, responde primero: *"¿Quieres que genere el change proposal en openspec/changes/ primero?"*.
 - **🔁 FOLLOW-UP:** cada ronda de ajustes sobre un cambio ya archivado necesita SU PROPIO change proposal (p. ej. `ui-fixes-v2`); un cambio archivado no autoriza tocar código.
 - **📁 SPEC FILE NAMING:** el delta spec DEBE llamarse `spec.md`: `specs/ui/layout/spec.md` (no `specs/ui/layout.md`); otro nombre lo ignora `openspec archive`.
-- **✅ APPROVED MARKER:** tras aprobación explícita, `touch openspec/changes/<feature>/.approved` (evita el warning de `require-proposal.sh`).
+- **✅ APPROVED MARKER:** tras aprobación explícita, `touch openspec/changes/<feature>/.approved` (sin este marcador, `require-proposal.sh` bloquea la ejecución).
 - **🧹 POST-ARCHIVE CLEANUP:** tras `openspec archive <feature> --yes`, verifica que `openspec/changes/<feature>/` se eliminó; si no, `rm -rf openspec/changes/<feature>/`.
 - **⚠️ PRE-FLIGHT OBLIGATORIO:** antes de CUALQUIER tool call que lea o escriba `backend/src/*.rs` o `frontend/src/*.{tsx,ts}`, ejecuta `source openspec/require-proposal.sh`; si falla, párate y crea el proposal primero.
 - **⚠️ ARCHIVE PRE-FLIGHT:** antes de archivar, comprueba que la ruta destino en `openspec/specs/` no tenga ya un spec en conflicto (p. ej. `specs/ui/spec.md` vs `specs/ui/layout/spec.md`); renombra/mueve primero.

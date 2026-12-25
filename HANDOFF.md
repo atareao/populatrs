@@ -1,32 +1,64 @@
 # HANDOFF
 
-## Estado (2026-11-11)
+## Estado (2026-12-24)
 
-- **Issue #78 CERRADO** — puertas de calidad alineadas con `AGENTS.md`:
-  - `cargo clippy --all-targets -- -D warnings` en verde (el `match` del test `test_state_mismatch` se reescribió con `matches!`, sin `#[allow]`).
-  - Frontend con ESLint 10 flat config y script `pnpm lint` → 0 errores, 1 warning conocido (`react-refresh/only-export-components` en `Settings.tsx:42`).
-  - CI: `--all-targets` en el job `test` + nuevo job `frontend` (`pnpm install --frozen-lockfile` → `pnpm lint` → `npx tsc -b` → `pnpm test`).
-- PRs #81 (→ `development`) y #82 (→ `main`), ambos con los dos jobs de CI en verde. Todo mergeado en `main`.
-- OpenSpec: change `clippy-all-targets-and-frontend-lint` archivado → `openspec/specs/ci/quality-gates/spec.md` (4 requisitos). Specs validados con `openspec validate --specs --strict` (4 passed).
-- Plan archivado: `plans/PLAN-002-ARCHIVED.md`. Doc nueva: `docs/quality-gates.md`.
+**Issue #93 RESUELTO (PR #94, `development`). Follow-up #96 RESUELTO (PR #97). Sin change activo.**
 
-## Tarea pendiente (siguiente sesión)
+### Issue #93 — guardarraíles SDD — HECHO (pendiente de merge)
+- `openspec/require-proposal.sh`: pre-flight SDD. Bloquea (exit != 0) leer/escribir
+  `backend/src/**/*.rs` y `frontend/src/**/*.{ts,tsx}` sin change activo con `.approved`.
+  Sourceable y ejecutable.
+- `openspec/validate-workflow.sh`: `actionlint` (shellcheck desactivado por defecto;
+  `--shellcheck` lo activa) + assert sin `secrets.GH_PAT` + assert `release-prepare.yml`
+  con `contents: write` y `actions: write`.
+- Tests bash sin dependencias en `openspec/tests/` (17/17 verde); `shellcheck` limpio.
+- Change `openspec-guardrails` (SDD) aprobado y **archivado**
+  (`openspec/changes/archive/2026-12-24-openspec-guardrails/`); deltas fusionados en
+  `openspec/specs/tooling/sdd-guardrails/` y `openspec/specs/ci/workflow-validation/`.
+- `docs/sdd-guardrails.md` + alineación de `AGENTS.md` y `docs/workflow-sdd-tdd.md`
+  (change activo sin `.approved` ahora **falla**, no avisa).
+- `plans/PLAN-004.md` creado.
 
-1. **Automatización de release rota** (preexistente, NO resuelta; bloquea publicar lo ya mergeado en `main`):
-   - `release-prepare.yml` → paso `Trigger Release workflow`: `GH_TOKEN` inválido (HTTP 401). Regenerar el secret.
-   - `git-cliff` no añade la sección de la nueva versión al `CHANGELOG.md`.
-   - Tras arreglarlo, publicar la release: el trabajo actual está en `main` como `v0.4.23+13` commits, sin tag nuevo.
-2. **Follow-ups de lint del frontend** (del PR #81, no bloqueantes; recuerda la FOLLOW-UP CLAUSE: necesitan su propio change proposal):
-   - Eliminar el estado write-only `retryPolicy`/`publishSettings` de `Settings.tsx` y sus 4 setters.
-   - `OAuthCallback.tsx`: inicializador perezoso en `useState` para retirar su `eslint-disable`.
-   - Mover `CRON_PRESETS` (`Settings.tsx:42`) a un módulo de constantes y subir `react-refresh/only-export-components` a `error` en `frontend/eslint.config.js`.
-3. **Inconsistencia detectada**: `AGENTS.md` exige `source openspec/require-proposal.sh` y `source openspec/validate-workflow.sh` como pre-flight, pero ninguno de los dos scripts existe en el repo. Decidir: crearlos o quitar la exigencia de `AGENTS.md`.
+### Issue #96 — release.yml limpio bajo shellcheck (follow-up #93) — HECHO
+- `.github/workflows/release.yml`: cita `$GITHUB_ENV` (2 SC2086; no funcional).
+- `openspec/validate-workflow.sh`: integración shellcheck **ON por defecto**; `--no-shellcheck`.
+- Spec `ci/workflow-validation` actualizada (MODIFIED + ADDED); change archivado.
+- `docs/sdd-guardrails.md` y `plans/PLAN-005-ARCHIVED.md`. PR #97 fusionado (`6e4d5c6`).
+
+### Nota de cierre
+- PR #94 (sin checks por path filters) y PR #97 fusionados con merge commit.
+- Issues **#93 y #96 siguen OPEN**: el `Closes` solo se resuelve al promover
+  `development` → `main` en el próximo release (rama por defecto = `main`).
+- Ramas merged (`feature/*`, `chore/*`) pueden borrarse.
+
+### ⚠️ Estado del repo (cosas que NO se deben perder)
+- Siguen **dos `git stash` PENDIENTES** (no borrar):
+  - `stash@{0}: handoff-pre-closure-86`.
+  - `stash@{1}: wip: backend/Cargo.lock 0.4.23->0.4.25 (ajeno, lock desincronizado)`.
+
+## Tareas pendientes (próximas sesiones)
+1. **Follow-ups de lint del frontend** (del PR #81; requieren su propio change proposal):
+   - Estado write-only `retryPolicy`/`publishSettings` en `Settings.tsx` + sus 4 setters.
+   - `OAuthCallback.tsx`: inicializador perezoso en `useState` (retirar `eslint-disable`).
+   - Mover `CRON_PRESETS` (`Settings.tsx:42`) a un módulo de constantes; subir
+     `react-refresh/only-export-components` a `error` en `frontend/eslint.config.js`.
+2. **Hygiene:** conviven `plans/PLAN-001.md` y `plans/PLAN-001-ARCHIVED.md` (duplicado obsoleto).
+3. **`backend/Cargo.lock` desincronizado** respecto a `backend/Cargo.toml`.
+4. **Follow-up de #93:** nits shellcheck pre-existentes en `.github/workflows/release.yml`
+   (SC2086, `$GITHUB_ENV` sin comillas); al arreglarlos se puede activar `--shellcheck`.
 
 ## Comandos útiles
 
 ```bash
-gh api --paginate "repos/atareao/populatrs/dependabot/alerts?state=open" --jq 'length'
-gh run list --branch main --limit 5
-cd backend && cargo clippy --all-targets -- -D warnings && cargo test && cargo fmt --all -- --check
-cd frontend && pnpm lint && npx tsc -b && pnpm test
+# Suite de guardarraíles (RED/GREEN local):
+openspec/tests/run.sh
+
+# Pre-flight SDD (bloquea si no hay change activo aprobado):
+source openspec/require-proposal.sh
+
+# Pre-flight de workflows:
+./openspec/validate-workflow.sh
+
+# Revisar el PR #94:
+gh pr view 94 --web
 ```
