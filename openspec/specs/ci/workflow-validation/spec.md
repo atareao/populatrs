@@ -9,9 +9,9 @@ workflow edits can be verified RED/GREEN locally instead of only on the remote.
 
 ### Requirement: Lint workflows with actionlint
 `openspec/validate-workflow.sh` SHALL run `actionlint` against every workflow file in the
-workflows directory (default `.github/workflows`) and exit non-zero if actionlint reports any
-problem. The actionlint/shellcheck integration SHALL be disabled by default and SHALL be
-enabled by the `--shellcheck` flag.
+workflows directory (default `.github/workflows`) with the actionlint/shellcheck integration
+enabled by default, and exit non-zero if actionlint reports any problem. It SHALL provide a
+`--no-shellcheck` flag that disables the integration.
 
 #### Scenario: Clean workflows pass
 - **WHEN** every workflow file is valid and `actionlint` is available
@@ -22,9 +22,13 @@ enabled by the `--shellcheck` flag.
 - **THEN** the script exits non-zero and surfaces actionlint's output
 
 #### Scenario: Shellcheck integration is opt-in
-- **WHEN** the script is invoked without `--shellcheck`
-- **THEN** actionlint runs with its shellcheck integration disabled
-- **AND** embedded `run:` script nits do not fail the check
+- **WHEN** the script is invoked with `--no-shellcheck`
+- **THEN** actionlint runs with the shellcheck integration disabled
+- **AND** embedded `run:` script findings do not fail the check
+
+#### Scenario: Shellcheck findings fail the check
+- **WHEN** a workflow run step contains an unquoted variable expansion flagged by shellcheck
+- **THEN** the script exits non-zero and surfaces the finding
 
 ### Requirement: Assert no personal access token secret
 `openspec/validate-workflow.sh` SHALL assert that `secrets.GH_PAT` does not appear in any file
@@ -59,3 +63,13 @@ and as a directly executed script, without terminating the caller's shell when s
 - **WHEN** the script is sourced by a shell and a check fails
 - **THEN** the shell keeps running
 - **AND** the `source` command reports a non-zero status
+
+### Requirement: Repository workflows pass shellcheck
+The workflows in `.github/workflows/` SHALL be clean under actionlint's shellcheck integration,
+so the default pre-flight passes without disabling it. In particular, the release workflow
+SHALL quote shell variable expansions (for example `>> "$GITHUB_ENV"`).
+
+#### Scenario: Release workflow is shellcheck-clean
+- **WHEN** `actionlint` runs over `.github/workflows/` with the shellcheck integration enabled
+- **THEN** it reports no findings and exits 0
+- **AND** the release workflow writes to the environment file via `>> "$GITHUB_ENV"`

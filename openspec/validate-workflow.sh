@@ -14,14 +14,15 @@
 # Exit/return status: 0 = all checks pass, non-zero = first failing check.
 
 _ops_validate_workflows() {
-  local dir=".github/workflows" require_actionlint=0 use_shellcheck=0
+  local dir=".github/workflows" require_actionlint=0 use_shellcheck=1
 
   while [[ "$#" -gt 0 ]]; do
     case "$1" in
       --require-actionlint) require_actionlint=1; shift ;;
       --shellcheck) use_shellcheck=1; shift ;;
+      --no-shellcheck) use_shellcheck=0; shift ;;
       -h | --help)
-        printf 'usage: validate-workflow.sh [workflows-dir] [--require-actionlint] [--shellcheck]\n'
+        printf 'usage: validate-workflow.sh [workflows-dir] [--require-actionlint] [--no-shellcheck]\n'
         return 0
         ;;
       -*) printf 'validate-workflow: unknown option: %s\n' "$1" >&2; return 2 ;;
@@ -43,11 +44,10 @@ _ops_validate_workflows() {
   done < <(find "$dir" -maxdepth 1 -type f \( -name '*.yml' -o -name '*.yaml' \) | sort)
 
   # 1. actionlint (only accepts files, so expand the directory ourselves).
-  #    The shellcheck integration is disabled by default (it reports info-level
-  #    nits in embedded run: scripts, unrelated to workflow correctness); pass
-  #    --shellcheck to enable it.
-  local -a aflags=(-shellcheck=)
-  [[ "$use_shellcheck" -eq 1 ]] && aflags=()
+  #    The shellcheck integration is ENABLED by default; pass --no-shellcheck to
+  #    disable it for the rare case where a finding is intentionally accepted.
+  local -a aflags=()
+  if [[ "$use_shellcheck" -eq 0 ]]; then aflags=(-shellcheck=); fi
   if command -v actionlint >/dev/null 2>&1; then
     if [[ "${#files[@]}" -gt 0 ]] && ! actionlint "${aflags[@]}" "${files[@]}"; then
       printf 'validate-workflow: actionlint reported problems in %s\n' "$dir" >&2

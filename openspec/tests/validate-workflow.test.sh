@@ -47,8 +47,27 @@ jobs:
 YAML
 }
 
+write_sc2086() { # <dir> : a run step with an unquoted expansion (SC2086)
+  cat > "$1/nit.yml" <<'YAML'
+name: Nit
+on: [push]
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi >> $GITHUB_ENV
+YAML
+}
+
 run() { # <dir> -> echoes exit status
   bash "$SCRIPT" "$1" >/dev/null 2>&1
+  echo $?
+}
+
+run_flags() { # <dir> [flags...] -> echoes exit status
+  local d="$1"
+  shift
+  bash "$SCRIPT" "$d" "$@" >/dev/null 2>&1
   echo $?
 }
 
@@ -75,8 +94,12 @@ if command -v actionlint >/dev/null 2>&1; then
   d="$(make_dir)"; write_release "$d" write write
   printf 'name: Bad\non: [push\n' > "$d/broken.yml"
   assert_blocked "invalid workflow -> actionlint fails" "$(run "$d")"
+
+  d="$(make_dir)"; write_release "$d" write write; write_sc2086 "$d"
+  assert_blocked "shellcheck finding -> fail by default" "$(run "$d")"
+  assert_allowed "shellcheck finding + --no-shellcheck -> pass" "$(run_flags "$d" --no-shellcheck)"
 else
-  printf '  skip actionlint test (actionlint not installed)\n'
+  printf '  skip actionlint tests (actionlint not installed)\n'
 fi
 
 # --- sourced usage must not kill the caller shell ---------------------------
