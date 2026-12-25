@@ -1,9 +1,29 @@
 # Changelog
+## [0.4.28] - 2026-12-25
+
+### Documentation
+
+- *(handoff)* Re-sync con main y diagnóstico del GH_TOKEN 401
+- *(ci)* Documenta release-automation y archiva el change #86
+- Añade plans/PLAN-004.md (guardarraíles SDD, issue #93)
+- Actualiza HANDOFF.md (#93 → PR #94)
+- Cierra issue #93 (archiva PLAN-004 y actualiza HANDOFF)
+- Añade plans/PLAN-005.md (release.yml shellcheck, issue #96)
+- Cierra issue #96 (archiva PLAN-005 y actualiza HANDOFF)
+
+### Miscellaneous Tasks
+
+- *(openspec)* Añade guardarraíles SDD require-proposal.sh y validate-workflow.sh
+- *(ci)* Deja release.yml limpio bajo shellcheck y activa la integración por defecto
 ## [0.4.27] - 2026-12-24
 
 ### Bug Fixes
 
 - *(ci)* Usar github.token en release-prepare.yml en vez del PAT inválido
+
+### Miscellaneous Tasks
+
+- Release v0.4.27
 ## [0.4.26] - 2026-11-13
 
 ### Documentation
