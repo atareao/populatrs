@@ -1,8 +1,8 @@
 # HANDOFF
 
-## Estado (2026-12-24)
+## Estado (2026-12-25)
 
-**Issue #93 RESUELTO (PR #94, `development`). Follow-up #96 RESUELTO (PR #97). Sin change activo.**
+**Issues #93 y #96 RESUELTOS y promovidos a `main` (release v0.4.28). Issue #100 (follow-ups de lint del frontend) RESUELTO (PR #101, `development`). Sin change activo.**
 
 ### Issue #93 — guardarraíles SDD — HECHO (pendiente de merge)
 - `openspec/require-proposal.sh`: pre-flight SDD. Bloquea (exit != 0) leer/escribir
@@ -25,10 +25,18 @@
 - Spec `ci/workflow-validation` actualizada (MODIFIED + ADDED); change archivado.
 - `docs/sdd-guardrails.md` y `plans/PLAN-005-ARCHIVED.md`. PR #97 fusionado (`6e4d5c6`).
 
+### Issue #100 — follow-ups de lint del frontend (PR #81) — HECHO
+- `Settings.tsx`: eliminado el estado write-only `retryPolicy`/`publishSettings` y sus 4 setters.
+- `OAuthCallback.tsx`: inicializador perezoso en `useState`; retirado el `eslint-disable` de
+  `react-hooks/set-state-in-effect`.
+- `CRON_PRESETS` movido a `frontend/src/utils/constants.ts`; `react-refresh/only-export-components`
+  de `warn` a **`error`**. Spec `ci/quality-gates` actualizada (MODIFIED + ADDED).
+- `docs/quality-gates.md` y `plans/PLAN-006-ARCHIVED.md`. PR #101 fusionado (`9406bb2`);
+  auditoría `@react-reviewer`: APRUEBA. Gates: lint 0/0, tsc rc=0, test 165/165.
+
 ### Nota de cierre
-- PR #94 (sin checks por path filters) y PR #97 fusionados con merge commit.
-- Issues **#93 y #96 siguen OPEN**: el `Closes` solo se resuelve al promover
-  `development` → `main` en el próximo release (rama por defecto = `main`).
+- #93 y #96 cerrados tras promover `development` → `main` (release **v0.4.28**, PR #99).
+- Issue **#100 sigue OPEN**: se cerrará al promover `development` → `main` en el próximo release.
 - Ramas merged (`feature/*`, `chore/*`) pueden borrarse.
 
 ### ⚠️ Estado del repo (cosas que NO se deben perder)
@@ -37,15 +45,8 @@
   - `stash@{1}: wip: backend/Cargo.lock 0.4.23->0.4.25 (ajeno, lock desincronizado)`.
 
 ## Tareas pendientes (próximas sesiones)
-1. **Follow-ups de lint del frontend** (del PR #81; requieren su propio change proposal):
-   - Estado write-only `retryPolicy`/`publishSettings` en `Settings.tsx` + sus 4 setters.
-   - `OAuthCallback.tsx`: inicializador perezoso en `useState` (retirar `eslint-disable`).
-   - Mover `CRON_PRESETS` (`Settings.tsx:42`) a un módulo de constantes; subir
-     `react-refresh/only-export-components` a `error` en `frontend/eslint.config.js`.
-2. **Hygiene:** conviven `plans/PLAN-001.md` y `plans/PLAN-001-ARCHIVED.md` (duplicado obsoleto).
-3. **`backend/Cargo.lock` desincronizado** respecto a `backend/Cargo.toml`.
-4. **Follow-up de #93:** nits shellcheck pre-existentes en `.github/workflows/release.yml`
-   (SC2086, `$GITHUB_ENV` sin comillas); al arreglarlos se puede activar `--shellcheck`.
+1. **Hygiene:** conviven `plans/PLAN-001.md` y `plans/PLAN-001-ARCHIVED.md` (duplicado obsoleto).
+2. **`backend/Cargo.lock` desincronizado** respecto a `backend/Cargo.toml`.
 
 ## Comandos útiles
 

@@ -3,7 +3,7 @@
 - **Issue:** #100 (🧹 chore(frontend): resuelve follow-ups de lint — Settings, OAuthCallback, CRON_PRESETS)
 - **Rama:** `feature/frontend-lint-followups` (desde `development`) → PR a `development`
 - **Change OpenSpec:** `openspec/changes/frontend-lint-followups/` (archivado: `2026-12-25-frontend-lint-followups`)
-- **Estado:** En curso
+- **Estado:** Cerrado (PR #101 fusionado en `development`)
 
 ## Objetivo
 
@@ -43,7 +43,7 @@ Cerrar los tres follow-ups de lint no bloqueantes que dejó el PR #81 al adoptar
 - [x] 4. GREEN: movido `CRON_PRESETS`; estado write-only eliminado; `OAuthCallback` perezoso; lint 0/0, tsc rc=0, test 165/165.
 - [x] 5.1 Auditoría `@react-reviewer`: APRUEBA.
 - [x] 5.2 `docs/quality-gates.md` actualizada; change archivado.
-- [ ] 5.3 PR `feature/frontend-lint-followups` → `development`; tick y archivar este plan.
+- [x] 5.3 PR #101 a `development` fusionado; plan archivado.
 
 ## Criterios de aceptación
 
