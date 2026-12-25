@@ -3,7 +3,7 @@
 - **Issue:** #96 (🔧 chore(ci): release.yml limpio bajo shellcheck — follow-up #93)
 - **Rama:** `feature/release-shellcheck-clean` (desde `development`) → PR a `development`
 - **Change OpenSpec:** `openspec/changes/release-shellcheck-clean/`
-- **Estado:** En curso
+- **Estado:** Cerrado (PR #97 fusionado en `development`)
 
 ## Objetivo
 
@@ -38,9 +38,9 @@ Cerrar el follow-up del change `openspec-guardrails` (issue #93): dejar `.github
 - [x] 2. RED: tests (fixture SC2086 → falla por defecto; `--no-shellcheck` → pasa).
 - [x] 3. GREEN: `release.yml` citado; `validate-workflow.sh` con shellcheck ON; suite 19/19; actionlint y shellcheck limpios.
 - [x] 4.1 `docs/sdd-guardrails.md` actualizado (decisión invertida).
-- [ ] 5.1 REFACTOR + rerun.
-- [ ] 5.2 Archivar change (`openspec archive release-shellcheck-clean --yes`) + cleanup.
-- [ ] 5.3 PR a `development`; tick y archivar este plan.
+- [x] 5.1 REFACTOR + rerun.
+- [x] 5.2 Archivar change (`openspec archive release-shellcheck-clean --yes`) + cleanup.
+- [x] 5.3 PR #97 a `development` fusionado; plan archivado.
 
 ## Criterios de aceptación
 

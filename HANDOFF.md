@@ -2,7 +2,7 @@
 
 ## Estado (2026-12-24)
 
-**Issue #93 RESUELTO — PR #94 FUSIONADO en `development` (`22021b9`).**
+**Issue #93 RESUELTO (PR #94, `development`). Follow-up #96 RESUELTO (PR #97). Sin change activo.**
 
 ### Issue #93 — guardarraíles SDD — HECHO (pendiente de merge)
 - `openspec/require-proposal.sh`: pre-flight SDD. Bloquea (exit != 0) leer/escribir
@@ -19,12 +19,17 @@
   (change activo sin `.approved` ahora **falla**, no avisa).
 - `plans/PLAN-004.md` creado.
 
+### Issue #96 — release.yml limpio bajo shellcheck (follow-up #93) — HECHO
+- `.github/workflows/release.yml`: cita `$GITHUB_ENV` (2 SC2086; no funcional).
+- `openspec/validate-workflow.sh`: integración shellcheck **ON por defecto**; `--no-shellcheck`.
+- Spec `ci/workflow-validation` actualizada (MODIFIED + ADDED); change archivado.
+- `docs/sdd-guardrails.md` y `plans/PLAN-005-ARCHIVED.md`. PR #97 fusionado (`6e4d5c6`).
+
 ### Nota de cierre
-- CI del PR #94 en verde (`test`, `frontend`). Fusionado con merge commit.
-- Issue **#93 sigue OPEN**: el `Closes #93` solo se resuelve al promover
+- PR #94 (sin checks por path filters) y PR #97 fusionados con merge commit.
+- Issues **#93 y #96 siguen OPEN**: el `Closes` solo se resuelve al promover
   `development` → `main` en el próximo release (rama por defecto = `main`).
-- `plans/PLAN-004-ARCHIVED.md`. Ramas `feature/openspec-guardrails` y
-  `chore/close-93-plan` pueden borrarse tras el merge.
+- Ramas merged (`feature/*`, `chore/*`) pueden borrarse.
 
 ### ⚠️ Estado del repo (cosas que NO se deben perder)
 - Siguen **dos `git stash` PENDIENTES** (no borrar):
